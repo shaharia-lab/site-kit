@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-Guidance for Claude Code working in this repository.
+Guidance for AI coding agents working in this repository.
 
 ## What this is
 
@@ -34,7 +34,7 @@ before changing behaviour:
 All three generate their docs pages from a `docs/` folder with a
 `scripts/sync-docs.mjs` and a `docs.manifest.mjs`, and pass
 `editLink.sources` built from that manifest. slackcli has a strict contributing
-constitution in its own CLAUDE.md (issue with `ready-for-pr` label before any
+constitution in its own AGENTS.md (issue with `ready-for-pr` label before any
 PR); read it before opening a PR there.
 
 ## Commands
