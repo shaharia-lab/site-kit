@@ -5,6 +5,10 @@ version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/"
+    # Only touch a range when the new version falls outside it. The default
+    # strategy rewrote site-kit's published peerDependencies (>=0.41.10 to
+    # ^0.42.11) in #25, which would drop the sites still on Starlight 0.41.
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: "cron"
       cronjob: "0 6 1,15 * *"
