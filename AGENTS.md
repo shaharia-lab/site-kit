@@ -53,6 +53,19 @@ npm pack --dry-run -w @shaharia-lab/site-kit   # what would be published
 Run `check` and `test` before every commit. CI runs both, builds every accent,
 and dry-runs the pack.
 
+## Git hooks
+
+Install the repository's git hooks once after cloning:
+
+```bash
+pre-commit install --install-hooks
+```
+
+- **Commit stage (`pre-commit`)**: hygiene checks, `.env` guard, and `actionlint`.
+- **Push stage (`pre-push`)**: mirrors CI — `npm run check`, `npm test`, building all theme accents (`forest`, `saffron`, `ink`), and `npm pack --dry-run -w @shaharia-lab/site-kit`.
+
+Keep `.pre-commit-config.yaml` in sync whenever CI checks in `.github/workflows/ci.yml` change.
+
 ## Layout
 
 An npm workspace:
