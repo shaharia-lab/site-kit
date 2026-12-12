@@ -1,25 +1,68 @@
+# Dependabot: patch-only version updates with cooldown, one grouped PR per ecosystem,
+# on the 1st and 15th of each month. Security updates ignore the schedule and patch-only
+# rule and are grouped separately.
 version: 2
 updates:
-  # Astro, Starlight and the community plugins move together, so their bumps
-  # arrive as one PR that CI can prove against the demo build.
-  - package-ecosystem: npm
-    directory: /
+  - package-ecosystem: "npm"
+    directory: "/"
     schedule:
-      interval: weekly
-    groups:
-      astro:
-        patterns: ['astro', '@astrojs/*', 'starlight-*']
-      fonts:
-        patterns: ['@fontsource/*', '@fontsource-variable/*']
-      dev:
-        dependency-type: development
+      interval: "cron"
+      cronjob: "0 6 1,15 * *"
+      timezone: "Europe/Berlin"
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 2
     ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
       # astro check refuses TypeScript 7 ("does not currently support
       # TypeScript 7.0"). Hold at 6.x until @astrojs/check supports it.
-      - dependency-name: typescript
-        update-types: ['version-update:semver-major']
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+    groups:
+      npm-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
-  - package-ecosystem: github-actions
-    directory: /
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: weekly
+      interval: "cron"
+      cronjob: "0 6 1,15 * *"
+      timezone: "Europe/Berlin"
+    cooldown:
+      default-days: 21
+    open-pull-requests-limit: 2
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      github-actions-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "cron"
+      cronjob: "0 6 1,15 * *"
+      timezone: "Europe/Berlin"
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 2
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      pre-commit-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+      pre-commit-security:
+        applies-to: security-updates
+        patterns: ["*"]
