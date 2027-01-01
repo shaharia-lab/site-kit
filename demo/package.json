@@ -9,7 +9,7 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.42.6",
+    "@astrojs/starlight": "^0.42.11",
     "@shaharia-lab/site-kit": "*",
     "astro": "^7.4.12"
   },
